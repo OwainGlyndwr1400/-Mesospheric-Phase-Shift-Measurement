@@ -21,6 +21,7 @@ export function useWebSerial() {
   const portRef = useRef<any>(null);
   const readerRef = useRef<any>(null);
   const decoderRef = useRef<TextDecoderStream | null>(null);
+  const lastTelemetryUpdateRef = useRef<number>(0);
 
   const readLoop = useCallback(async (reader: any) => {
     let buffer = "";
@@ -30,6 +31,8 @@ export function useWebSerial() {
         if (done) break;
         if (value) {
           buffer += value;
+          // Normalize \r\n and \r to \n so we can reliably split
+          buffer = buffer.replace(/\r\n?/g, "\n");
           const lines = buffer.split("\n");
           if (lines.length > 1) {
             // Process the latest complete line
@@ -40,16 +43,20 @@ export function useWebSerial() {
               // Expecting standard JSON telemetry from hardware:
               // {"q":[1,0.2,0.1,0],"f":23.5,"g":1.0001,"v":0.97}
               const parsed = JSON.parse(latestData.trim());
-              setTelemetry({
-                timestamp: Date.now(),
-                quaternion: parsed.q || [1, 0, 0, 0],
-                frequency: parsed.f || 0,
-                microGal: parsed.g || 0,
-                voltageRatio: parsed.v || 0,
-                temp: parsed.t || 0,
-                wind: parsed.w || 0,
-                ionDensity: parsed.i || 0,
-              });
+              const now = Date.now();
+              if (now - lastTelemetryUpdateRef.current > 50) { // Throttle to 20 updates per sec
+                lastTelemetryUpdateRef.current = now;
+                setTelemetry({
+                  timestamp: now,
+                  quaternion: parsed.q || [1, 0, 0, 0],
+                  frequency: parsed.f || 0,
+                  microGal: parsed.g || 0,
+                  voltageRatio: parsed.v || 0,
+                  temp: parsed.t || 0,
+                  wind: parsed.w || 0,
+                  ionDensity: parsed.i || 0,
+                });
+              }
             } catch (e) {
               // Ignore partial or corrupted JSON lines
             }
@@ -63,10 +70,10 @@ export function useWebSerial() {
     setIsConnected(false);
   }, []);
 
-  const connect = useCallback(async (baudRate: number = 115200) => {
+  const connect = useCallback(async (baudRate: number = 115200): Promise<boolean> => {
     if (!("serial" in navigator)) {
       setError("Web Serial API not supported in this browser. Please use Chrome/Edge and open in a new tab.");
-      return;
+      return false;
     }
 
     try {
@@ -84,9 +91,11 @@ export function useWebSerial() {
       readerRef.current = reader;
 
       readLoop(reader);
+      return true;
     } catch (err: any) {
       console.error(err);
       setError(err.message || "Failed to connect to Serial Port.");
+      return false;
     }
   }, [readLoop]);
 

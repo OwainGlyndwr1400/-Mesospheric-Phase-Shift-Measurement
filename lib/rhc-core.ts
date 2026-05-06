@@ -44,8 +44,8 @@ export function calculateTopologicalDebt(q: Quaternion): number {
  * O = 2.5r + 1.5i
  * Defines the viewing angle of consciousness at ~30.96 deg.
  */
-export function observerCoordinate(activeMag: number): [number, number] {
-  return [2.5 * activeMag, 1.5 * activeMag];
+export function observerCoordinate(activeMag: number, r: number = 2.5, i: number = 1.5): [number, number] {
+  return [r * activeMag, i * activeMag];
 }
 
 /**
@@ -66,8 +66,82 @@ export function extractReal(q: Quaternion): number {
   return q[0];
 }
 
+// Math Utility for GCD
+export function gcd(a: number, b: number): number {
+  a = Math.abs(Math.round(a));
+  b = Math.abs(Math.round(b));
+  if (a === 0) return b;
+  if (b === 0) return a;
+  while (b !== 0) {
+    const temp = b;
+    b = a % b;
+    a = temp;
+  }
+  return a;
+}
+
+/**
+ * Universal Binary-Base Mapping (UBBM) - Triple Normalization Protocol
+ */
+export function calculateTripleNormalization(val: number): { harmonic: number, geometric: number, binaryShift: number } {
+  const hGcd = gcd(val, 3);
+  const gGcd = gcd(val, 360);
+  
+  const harmonic = hGcd !== 0 ? val / hGcd : val;
+  const geometric = gGcd !== 0 ? val / gGcd : val;
+  const binaryShift = val * 0.28; // 28% escalation proxy for 1D fold
+  
+  return { harmonic, geometric, binaryShift };
+}
+
+/**
+ * 31/24 Anomaly - Toggle Power Calculation
+ * "31 ≡ 7 (mod 24)" - Provides geometric torque and prevents thermodynamic stasis.
+ */
+export function calculateTogglePower(tick: number): number {
+  // Scaled modular arithmetic to simulate 31/24 lattice drift
+  const scaledTick = Math.floor(tick * 31);
+  return scaledTick % 24;
+}
+
+/**
+ * Yang-Mills Mass Gap Geometric Impedance
+ * Δ = √32 - 5 ≈ 0.657
+ * Measures the computational friction between discrete and continuous paths.
+ */
+export function calculateMassGap(activeQ: Quaternion): { gap: number, offset: number } {
+  const root32 = Math.sqrt(32);
+  const ideal = 5;
+  const theoreticalGap = root32 - ideal; // ~0.656854
+  
+  // Create an offset comparing current signal length to the discrete diagonal
+  const [, b, c, d] = activeQ; 
+  const signalDiag = Math.sqrt(b*b + c*c + d*d) * 5; // scaled space
+  const offset = Math.abs(signalDiag - theoreticalGap);
+
+  return { gap: theoreticalGap, offset };
+}
+
+/**
+ * Three-Way Fold Operator (Ternary 3D Volume x^x)
+ * Phase 1: 0.5i (Void)
+ * Phase 2: 0.5 + 0.5i (Unity)
+ * Phase 3: 0.25 + 0.5i (Synthesis/Observer)
+ */
+export function calculateTriadicFolds(activeFreq: number): { f1: [number, number], f2: [number, number], f3: [number, number] } {
+  // Modulate the triadic folds around the core frequency to simulate real-time phase synthesis
+  const phaseShift = Math.sin(activeFreq / 10) * 0.1; 
+  
+  const f1: [number, number] = [0, 0.5 + phaseShift];
+  const f2: [number, number] = [0.5, 0.5 + phaseShift];
+  const f3: [number, number] = [0.25, 0.5 + phaseShift];
+
+  return { f1, f2, f3 };
+}
+
 /**
  * Harmonic Mean (HM) 
+
  * Mandatory for encoding reciprocal (1/x) phase space.
  * HM = n / sum(1/x_i)
  */
@@ -99,9 +173,10 @@ export function normalizerOperator(t: number): [number, number] {
 /**
  * Calculate actual inductance from Voltage Ratio method.
  */
-export function calculateTeslaInductance(baseVoltageRatioInductance: number): number {
+export function calculateTeslaInductance(baseVoltageRatioInductance: number, differentialResistance: number = 0): number {
   const normalized = baseVoltageRatioInductance / 0.98;
-  return normalized * 0.95;
+  const switched = normalized / (1 + differentialResistance * 0.05);
+  return switched * 0.95;
 }
 
 export interface SignalPayload {
@@ -136,4 +211,26 @@ export function unzipWavefront(q: Quaternion, timeStep: number): number {
   const proj = extractReal(q);
   const rotatedImag = proj * Math.sin(Math.PI / 2);
   return rotatedImag * timeStep;
+}
+
+/**
+ * W3 Wave Curvature (Pizza Constant)
+ * Describes the foundational self-oscillating spiral geometry of the space-time manifold.
+ * k(t) = cos(2t) / (1 - sin²(t))
+ */
+export function calculateW3Curvature(t: number): number {
+  const sinT = Math.sin(t);
+  const denom = 1 - sinT * sinT;
+  if (Math.abs(denom) < 1e-6) return 0; // Prevent division by zero
+  return Math.cos(2 * t) / denom;
+}
+
+/**
+ * Quaternionic Vector of Consciousness
+ * Defines the 'Now' as the arithmetic mean midpoint between real structure and imaginary potential.
+ * w = (x + i/x) / 2
+ */
+export function calculateVectorOfConsciousness(x: number): [number, number] {
+  if (Math.abs(x) < 1e-6) return [0, 0];
+  return [x / 2, (1 / x) / 2];
 }
