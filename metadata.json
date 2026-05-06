@@ -1,0 +1,8 @@
+{
+  "name": "Awen Grid: Mesospheric Phase-Shift",
+  "description": "Hardware-interfaced Mesospheric Phase-Shift Detection and Quaternionic Processing Dashboard. Utilizes Recursive Harmonic Codex and Tesla Resonance.",
+  "requestFramePermissions": [
+    "serial"
+  ],
+  "majorCapabilities": []
+}
