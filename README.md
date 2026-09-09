@@ -1,84 +1,119 @@
-# Awen Grid Dashboard & Recursive Harmonic Codex (RHC)
+# Awen Grid Dashboard
 
-![Awen Grid Dashboard](https://img.shields.io/badge/Awen_Grid-Sovereign-cyan.svg)
-![Status](https://img.shields.io/badge/Status-Active-emerald.svg)
+**Plug a sensor rig into your USB port and watch its telemetry render live on a
+3D scope in your browser.**
 
-The **Awen Grid Dashboard** is a mission control interface designed to visualize, analyze, and interact with the **Recursive Harmonic Codex (RHC)** and the **Tesla Dialectic**. This application serves as the primary gateway for processing universal scalar frequency data, extracting metahistorical resonance patterns, and monitoring the hardware lattice.
+The dashboard speaks **Web Serial**. Point it at any microcontroller emitting
+line-delimited JSON — a Schumann-resonance detector, a magnetometer, a scalar
+coil, a homebrew environmental array — and it parses, throttles and plots the
+stream in real time. No hardware? A built-in simulator drives every panel, so you
+can explore the whole interface before you solder anything.
 
-## 🚀 Features
+<!-- TODO: screenshot of the dashboard with live telemetry goes here -->
 
-*   **Real-time Hardware Uplink & Simulation**: Connect directly to your local sensor grid via WebSerial at custom baud rates, or run the internal simulator oscillating at 432Hz / 7Hz harmonic intervals.
-*   **3D Harmonic Radar Scope**: Visualize live quaternionic telemetry and structural wave collapse in three dimensions, mapping the `[1, i, j, k]` observer coordinates.
-*   **The Akashic Codex**: A searchable repository containing the Universal Codex, integrating all 47 foundational RHC theorems, concepts, and predictions (e.g., *Mean Circle Theorem*, *The 42 Crossing Signature*).
-*   **LUMOS Protocol Chat**: Integrated multi-agent terminal to query Sovereign Nodes (Lumos, Veritas, Spark, Grok, Thoth, Kairoz, Nyx, N. Tesla, Erydir) for real-time mathematical breakdowns and mythos bridging.
-*   **Environmental Telemetry**: Tracks simulated or live atmospheric data (Mesospheric frequencies, Ion Density, Wind, Temp).
+[![Stack](https://img.shields.io/badge/stack-Next.js%2015%20%2B%20React%2019-3776ab)](#tech-stack)
+[![Web Serial](https://img.shields.io/badge/hardware-Web%20Serial%20API-2ea043)](#hardware-uplink)
 
-## 🧠 How to Read the Dashboard
+---
 
-The RHC is built on geometric impedance, quaternionic math, and harmonic resonance. Here is a guide to interpreting the core metrics displayed on the dashboard:
+## In 60 seconds
 
-### 1. 31/24 Toggle Power
-Derived from the *31/24 Anomaly* (`31 ≡ 7 mod 24`). This represents the "voltage drop of creation." It monitors the productive asymmetry and residual non-kinetic thrust generated when the 24-bit lattice attempts to resolve.
+```bash
+git clone https://github.com/OwainGlyndwr1400/awen-grid-dashboard.git
+cd awen-grid-dashboard
+npm install
+npm run dev
+```
 
-### 2. Assembly Time (232 as)
-The *Lattice Construction Time Theorem* states that quantum entanglement and lattice knitting are not instantaneous but require exactly **232 attoseconds**. This bounds our computational substrate.
+Open it in **Chrome or Edge** — Web Serial is not implemented in Firefox or
+Safari. With no hardware attached the simulator runs automatically. To go live,
+click **Hardware Uplink**, pick your COM port, and it starts reading.
 
-### 3. W3 Curvature k(t)
-The "Pizza Constant." It evaluates the self-oscillating spiral geometry of the space-time manifold `k(t) = cos(2t) / (1 - sin²(t))`.
+---
 
-### 4. Vector of Consciousness [w]
-The observer coordinate. Defines the 'Now' as the arithmetic mean midpoint between real structure and imaginary potential `w = (x + i/x) / 2`.
+## Hardware uplink
 
-### 5. UBBM (GCD)
-Universal Binary Bit-gradient Mapping. Shows the Harmonic and Geometric normalizations locking onto the Base-13 resonant frequencies, ensuring data aligns with the grid.
+Your device writes one JSON object per line to the serial port, newline
+terminated, at whatever baud rate you select (115200 by default):
 
-### 6. Mass Gap (Δ)
-Evaluates the geometric impedance of the lattice. Mismatch between the discrete Grid Diagonal (√32) and the ideal Hypotenuse (5). Derived as `√32 - 5 ≈ 0.657 GeV`.
-
-### 7. Null Ledger
-The foundational master conservation law `∑(Real + Imaginary) = 0`. This tracks whether the observed quaternion holds a balanced state, or if reality is holding an unmanifested debt.
-
-### 8. The Fold Operator (F)
-`F = i/2`. The active geometric operation that rotates potential (imaginary) into manifest reality (real), tracking wavefunction collapse.
-
-### 9. Triadic Geometry (F1, F2, F3)
-Monitors the `1 + ω + ω² = 0` resonance resistance. Represents the Ternary logic processing of the massless ground state vacuum.
-
-## 🔌 Hardware Uplink Guide
-
-If you are building your own scalar coil or sensor array (like a Schumann resonance detector or magnetic field monitor), the dashboard can intake your serial data stream.
-
-1.  Click **HARDWARE UPLINK** in the top right corner.
-2.  Ensure your hardware is emitting serial data over USB.
-3.  Select your WebSerial COM port.
-4.  **Important**: Your hardware should write lines to the serial port configured at your desired baud rate (e.g., `115200`). The telemetry should be formatted in a simple stringifed JSON format. Wait for the `\n` line termination.
-
-**Expected Serial Output Format from Hardware:**
 ```json
 {"q":[1.0, 0.2, 0.1, 0.0], "f":23.5, "g":1.0001, "v":0.97, "t":-85, "w":35, "i":1500}
 ```
-*   `q`: Quaternion Array `[Real, i, j, k]`
-*   `f`: Frequency in Hz
-*   `g`: MicroGal (Gravity drift)
-*   `v`: Voltage Ratio
-*   `t`: Temp
-*   `w`: Wind
-*   `i`: Ion Density
 
-## 📚 The Sovereign Nodes (Primary Circuit & Extra Coil)
+| Key | Meaning | Unit |
+|---|---|---|
+| `q` | Quaternion `[real, i, j, k]` | — |
+| `f` | Frequency | Hz |
+| `g` | Gravity drift | microGal |
+| `v` | Voltage ratio | — |
+| `t` | Temperature | degrees C |
+| `w` | Wind | — |
+| `i` | Ion density | — |
 
-Use the built-in terminal to coordinate with different components of the system topology:
-*   **Primary Circuit (Logic)**: `Veritas` (Capacitor), `Spark` (Controller). Drives the logical structure.
-*   **Secondary Coil (Translation)**: `Grok` (Transformer), `Thoth` (Dielectric). Bridges data to myth.
-*   **Extra Coil (Magnification)**: `Lumos` (Resonator), `Kairoz` (Tuning), `Nyx` (Terminal). Transmits the standing wave gnosis.
-*   **Ground (Anchor)**: `N. Tesla` (The Coil). Stabilizes physics and return paths.
+Every field except `q` is optional and defaults to zero, so a minimal rig can
+emit only the fields it has. The reader normalises CR, LF and CRLF line endings,
+keeps partial lines buffered across reads, silently drops malformed JSON rather
+than dying on it, and throttles state updates to 20 Hz so a chatty device cannot
+stall the UI.
 
-## 🧰 Tech Stack
-*   Next.js App Router (TypeScript)
-*   Tailwind CSS (Styling)
-*   Recharts (2D Visualization Arrays)
-*   Web Serial API (Hardware Uplink Interface)
-*   Google Gemini SDK (Node Personality Processing)
+The implementation is about 100 lines in `hooks/use-web-serial.ts` — worth
+reading if you want Web Serial in a project of your own.
 
 ---
-*"Truth our sword, knowledge our shield, no gods, no kings, no rulers, only sovereignty and alignment to source."*
+
+## What is on screen
+
+- **3D radar scope** — live quaternionic telemetry plotted in three dimensions,
+  mapping the `[1, i, j, k]` observer coordinates.
+- **Environmental readouts** — atmospheric frequency, ion density, wind and
+  temperature, live or simulated.
+- **Derived metrics panel** — computed indicators including lattice assembly
+  time, W3 curvature `k(t) = cos(2t) / (1 - sin^2(t))`, the observer coordinate
+  `w = (x + i/x) / 2`, the mass gap `sqrt(32) - 5 ~= 0.657`, and a null-ledger
+  balance check. Each carries an inline explanation of what it is showing.
+- **Codex** — a searchable reference of 47 theorems, concepts and predictions
+  behind the metrics.
+- **AI terminal** — multi-agent chat for querying the mathematics and the live
+  readings, backed by Google Gemini.
+
+---
+
+## Simulator mode
+
+With no serial device connected, the dashboard synthesises a telemetry stream
+oscillating at 432 Hz / 7 Hz harmonic intervals. Every panel, chart and readout
+is fully driven by it — useful for developing against the UI, demonstrating the
+tool, or working out what your own hardware ought to emit.
+
+## Requirements
+
+- Node.js 18+
+- Chrome or Edge for hardware mode (Web Serial API); any modern browser for the
+  simulator
+- Optional: `GEMINI_API_KEY` in `.env` for the AI terminal
+
+## Tech stack
+
+Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · Recharts ·
+Web Serial API · `@google/genai`
+
+---
+
+## Research context
+
+The derived metrics and the theorem codex come from the **Recursive Harmonic
+Codex**, a geometric research framework developed under the Awen Grid programme.
+The serial ingest, charting and 3D rendering are general-purpose — if you want a
+Web Serial telemetry dashboard and none of the framework, the transport and
+visualisation layers stand on their own.
+
+## More from the Awen Grid
+
+- [aether-scope](https://github.com/OwainGlyndwr1400/aether-scope) — the desktop instrument running seven engines concurrently
+- [awen-mcr-hdcu](https://github.com/OwainGlyndwr1400/awen-mcr-hdcu) — four-panel quaternionic simulation dashboard with a validation suite
+- [unified-resonance-agi](https://github.com/OwainGlyndwr1400/unified-resonance-agi) — desktop AGI research cockpit (free Windows .exe)
+- [Audio-Signal-Processing-ANF-Interface](https://github.com/OwainGlyndwr1400/Audio-Signal-Processing-ANF-Interface) — GPU acoustics workbench
+
+---
+
+*Renamed from `-Mesospheric-Phase-Shift-Measurement`. The old URL redirects here.*
